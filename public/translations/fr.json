@@ -2685,7 +2685,38 @@
         },
         "toniesExportList": "Liste d'export des Tonies",
         "toniesExportListCreateDate": "Généré le",
-        "unsetTonie": "Tonie/Tag"
+        "unsetTonie": "Tonie/Tag",
+        "songDownloader": {
+            "navigationTitle": "Song Downloader",
+            "intro": "Pick a Tonie to fetch its songs into the library. Each song is converted to Tonie audio automatically.",
+            "findTonie": "Find a Tonie",
+            "noMatch": "No Tonie matches “{{query}}”.",
+            "loadError": "Couldn't read your Tonies from teddyCloud ({{error}}). Reload the page to try again.",
+            "bridgeOffline": "Downloads are offline: the spotDL helper at {{url}} isn't answering ({{error}}). Start it with docker compose up -d spotdl-bridge in local-server/.",
+            "pickTonie": "Pick a Tonie above to see its songs.",
+            "savedCount": "{{saved}} of {{total}} songs in library",
+            "getMissing": "Get {{count}} missing",
+            "downloadingCount": "Downloading {{count}}…",
+            "allSaved": "All songs saved",
+            "showStories_one": "Show {{count}} story too",
+            "showStories_other": "Show {{count}} stories too",
+            "extras": "Extras you added",
+            "state": {
+                "ready": "Ready for Tonie",
+                "mp3": "MP3 saved",
+                "waiting": "Waiting",
+                "downloading": "Downloading",
+                "converting": "Converting",
+                "notFound": "Not found · Retry",
+                "get": "Get"
+            },
+            "addMore": {
+                "label": "Add more to {{name}}",
+                "hint": "Paste a Spotify playlist, album or song link, or type a song name. Album and playlist names can't be searched, so use a link for those.",
+                "placeholder": "https://open.spotify.com/album/…",
+                "submit": "Add"
+            }
+        }
     },
     "toniesJsonSearch": {
         "failedToFetchSearchResults": "Erreur lors de la récupération des modèles",
