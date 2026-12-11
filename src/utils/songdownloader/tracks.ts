@@ -58,6 +58,14 @@ export const cleanTrackName = (raw: string): string =>
 
 export const isSong = (raw: string): boolean => /🎵|^\s*(\d+\.\s*)?SONG\s*-/iu.test(raw);
 
+/** Mirrors the helper's safe_name(): the folder a Tonie's songs are stored under. */
+export const folderName = (title: string): string =>
+    title
+        .replace(/[\\/:*?"<>|\x00-\x1f]/g, "")
+        .trim()
+        .replace(/^\.+|\.+$/g, "")
+        .slice(0, 100) || "Unsorted";
+
 export const buildTonies = (tags: TagLike[]): SongTonie[] => {
     const seen = new Set<string>();
     const tonies: SongTonie[] = [];
@@ -78,7 +86,7 @@ export const buildTonies = (tags: TagLike[]): SongTonie[] => {
         tonies.push({
             key,
             title,
-            folder: title,
+            folder: folderName(title),
             picture: info.picture,
             series: parts.length > 1 && !continues ? parts[0] : "",
             episode: continues ? parts.join(" ") : parts[parts.length - 1] || title,

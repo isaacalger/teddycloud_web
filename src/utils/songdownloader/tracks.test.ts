@@ -5,6 +5,7 @@ import {
     buildTonies,
     cleanTrackName,
     extraFiles,
+    folderName,
     fileForTrack,
     isSong,
     normalize,
@@ -207,5 +208,27 @@ describe("fileForTrack", () => {
         expect(
             fileForTrack(track("Let It Go"), ["Let It Go - From 'Frozen'Soundtrack Version.taf"]),
         ).toBe("Let It Go - From 'Frozen'Soundtrack Version.taf");
+    });
+});
+
+describe("folderName", () => {
+    it("removes characters the helper strips, without collapsing spaces", () => {
+        expect(folderName("Disney – Frozen: Sing-Along / Part 2?")).toBe(
+            "Disney – Frozen Sing-Along  Part 2",
+        );
+    });
+    it("falls back to Unsorted", () => {
+        expect(folderName("...")).toBe("Unsorted");
+    });
+    it("limits the name to 100 characters", () => {
+        expect(folderName("a".repeat(150))).toHaveLength(100);
+    });
+    it("leaves ordinary titles unchanged", () => {
+        expect(folderName("Disney – Encanto")).toBe("Disney – Encanto");
+    });
+    it("sanitises a Tonie's folder but not its title", () => {
+        const [t] = buildTonies([tag("Disney", "Frozen: Sing-Along", ["Let It Go 🎵"])]);
+        expect(t.title).toBe("Disney – Frozen: Sing-Along");
+        expect(t.folder).toBe("Disney – Frozen Sing-Along");
     });
 });
