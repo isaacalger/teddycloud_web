@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { bridgeUrl, fetchJobs, queueDownloads } from "./spotdlBridge";
+import { bridgeUrl, fetchJobs, queueDownloads, searchSongs } from "./spotdlBridge";
 
 afterEach(() => {
     vi.unstubAllGlobals();
@@ -76,5 +76,38 @@ describe("spotdlBridge", () => {
         vi.stubGlobal("fetch", fetchMock);
         await fetchJobs();
         expect(fetchMock.mock.calls[0][1].signal).toBeDefined();
+    });
+    describe("searchSongs", () => {
+        const song = {
+            title: "Let It Go",
+            artists: "Idina Menzel",
+            album: "Frozen",
+            duration: "3:44",
+            url: "https://music.youtube.com/watch?v=l8OuOaPpSRI",
+            thumbnail: "https://example.com/t.jpg",
+        };
+
+        it("encodes the query and returns the results", async () => {
+            const fetchMock = vi
+                .fn()
+                .mockResolvedValue(new Response(JSON.stringify([song]), { status: 200 }));
+            vi.stubGlobal("fetch", fetchMock);
+            await expect(searchSongs("Belle & co/é")).resolves.toEqual([song]);
+            expect(fetchMock.mock.calls[0][0]).toBe(
+                `${bridgeUrl()}/search?q=${encodeURIComponent("Belle & co/é")}`,
+            );
+        });
+
+        it("throws with the HTTP status when the search fails", async () => {
+            vi.stubGlobal(
+                "fetch",
+                vi
+                    .fn()
+                    .mockResolvedValue(
+                        new Response('{"error":"search failed: x"}', { status: 502 }),
+                    ),
+            );
+            await expect(searchSongs("x")).rejects.toThrow("HTTP 502");
+        });
     });
 });

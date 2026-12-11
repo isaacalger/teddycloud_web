@@ -41,3 +41,15 @@ export const queueDownloads = async (items: DownloadItem[]): Promise<BridgeJob[]
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ items }),
     });
+
+export type SongResult = {
+    title: string;
+    artists: string;
+    album: string;
+    duration: string;
+    url: string;
+    thumbnail: string;
+};
+
+export const searchSongs = async (q: string): Promise<SongResult[]> =>
+    request(`/search?q=${encodeURIComponent(q)}`);
