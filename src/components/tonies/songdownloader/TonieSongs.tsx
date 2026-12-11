@@ -232,8 +232,10 @@ export const TonieSongs = ({ tonie, files, jobs, onQueue }: Props) => {
                     </>
                 )}
                 <AddMoreSongs
+                    key={tonie.key}
                     name={tonie.episode}
-                    onAdd={(query) => send([{ query, label: query, folder: tonie.folder }])}
+                    folder={tonie.folder}
+                    onAdd={(item) => send([item])}
                 />
             </div>
         </div>

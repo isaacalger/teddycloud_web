@@ -2712,9 +2712,13 @@
             },
             "addMore": {
                 "label": "Add more to {{name}}",
-                "hint": "Paste a Spotify playlist, album or song link, or type a song name. Album and playlist names can't be searched, so use a link for those.",
+                "hint": "Type a song name and pick the right one, or paste a Spotify album, playlist or song link.",
                 "placeholder": "https://open.spotify.com/album/…",
-                "submit": "Add"
+                "submit": "Add",
+                "search": "Search",
+                "added": "Added",
+                "noResults": "No songs found for “{{query}}”.",
+                "searchError": "Search didn't work: {{error}}"
             }
         }
     },
