@@ -40,7 +40,7 @@ export const useSongDownloader = () => {
     const [jobs, setJobs] = useState<BridgeJob[]>([]);
     const [bridgeError, setBridgeError] = useState<string | null>(null);
     const jobsRef = useRef<BridgeJob[]>([]);
-    const pollingRef = useRef(false);
+    const seededRef = useRef(false);
 
     const loadFolder = useCallback(async (folder: string) => {
         const entries = await listLibrary(`/spotdl/${folder}`);
@@ -83,15 +83,16 @@ export const useSongDownloader = () => {
                 next
                     .filter((j) => {
                         const before = previous.get(j.id);
-                        return (
-                            before !== undefined &&
-                            before !== j.status &&
-                            (!isActive(j) || j.status === "converting")
-                        );
+                        const landed = !isActive(j) || j.status === "converting";
+                        // A job we have not seen yet may already be done (it finished between polls, or a poll
+                        // raced with queue()). The first poll only seeds history, so it must not reload every folder.
+                        if (before === undefined) return seededRef.current && landed;
+                        return before !== j.status && landed;
                     })
                     .map((j) => j.folder),
             );
             jobsRef.current = next;
+            seededRef.current = true;
             setJobs(next);
             changedFolders.forEach((folder) => void loadFolder(folder));
         },
@@ -100,9 +101,10 @@ export const useSongDownloader = () => {
 
     useEffect(() => {
         let stopped = false;
+        let inFlight = false;
         const poll = async () => {
-            if (pollingRef.current) return; // the previous request is still waiting
-            pollingRef.current = true;
+            if (inFlight) return; // the previous request is still waiting
+            inFlight = true;
             try {
                 const next = await fetchJobs();
                 if (stopped) return;
@@ -111,7 +113,7 @@ export const useSongDownloader = () => {
             } catch (e) {
                 if (!stopped) setBridgeError(errorText(e));
             } finally {
-                pollingRef.current = false;
+                inFlight = false;
             }
         };
         void poll();
