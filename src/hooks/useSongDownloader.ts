@@ -19,13 +19,17 @@ type FileEntry = { name: string; isDir: boolean };
 
 const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
+// A missing folder makes teddyCloud drop the connection, so any failure just means "no files".
 const listLibrary = async (path: string): Promise<FileEntry[]> => {
-    const response = await api.apiGetTeddyCloudApiRaw(
-        `/api/fileIndexV2?path=${encodeURIComponent(path)}&special=library`,
-    );
-    if (!response.ok) return [];
-    const data = (await response.json()) as { files?: FileEntry[] };
-    return (data.files ?? []).filter((f) => f.name !== "..");
+    try {
+        const response = await api.apiGetTeddyCloudApiRaw(
+            `/api/fileIndexV2?path=${encodeURIComponent(path)}&special=library`,
+        );
+        const data = (await response.json()) as { files?: FileEntry[] };
+        return (data.files ?? []).filter((f) => f.name !== "..");
+    } catch {
+        return [];
+    }
 };
 
 export const useSongDownloader = () => {
@@ -50,7 +54,6 @@ export const useSongDownloader = () => {
         (async () => {
             try {
                 const response = await api.apiGetTeddyCloudApiRaw("/api/getTagIndex");
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const data = (await response.json()) as { tags?: TagLike[] };
                 const built = buildTonies(data.tags ?? []);
                 const existing = new Set(
