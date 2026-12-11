@@ -35,11 +35,15 @@ export type BridgeJob = {
 export type TrackState =
     "ready" | "mp3" | "waiting" | "downloading" | "converting" | "notFound" | "get";
 
+export const isBusyState = (s: TrackState) =>
+    s === "waiting" || s === "downloading" || s === "converting";
+export const isMissingState = (s: TrackState) => s === "get" || s === "notFound";
+
 export const normalize = (s: string): string =>
     s
         .toLowerCase()
         .normalize("NFKD")
-        .replace(/[̀-ͯ]/g, "")
+        .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9]+/g, " ")
         .trim();
 
@@ -68,6 +72,7 @@ export const buildTonies = (tags: TagLike[]): SongTonie[] => {
             .filter(Boolean)
             .filter((v, i, a) => a.indexOf(v) === i);
         const title = parts.join(" – ") || key;
+        // Episodes like "and Pixar The Incredibles" continue the series name.
         const continues = parts.length > 1 && /^[a-z]/.test(parts[1]);
         const context = info.episode && info.episode !== info.series ? info.episode : info.series;
         tonies.push({
@@ -98,15 +103,21 @@ export const uniqueSongFiles = (names: string[]): string[] => {
 
 export const fileForTrack = (track: SongTrack, files: string[]): string | undefined => {
     const n = normalize(track.name);
-    return files.find((f) => {
-        const g = normalize(stripExtension(f));
-        return g === n || g.startsWith(n) || n.startsWith(g);
-    });
+    if (!n) return undefined;
+    const norm = (f: string) => normalize(stripExtension(f));
+    return (
+        files.find((f) => norm(f) === n) ??
+        files.find((f) => {
+            const g = norm(f);
+            return g.startsWith(n + " ") || n.startsWith(g + " ");
+        })
+    );
 };
 
 export const isActive = (job: BridgeJob): boolean =>
     job.status === "queued" || job.status === "running" || job.status === "converting";
 
+// Jobs are newest first (as the helper returns them and as the hook prepends new ones), so the first match is the latest attempt.
 const jobForTrack = (tonie: SongTonie, track: SongTrack, jobs: BridgeJob[]) =>
     jobs.find((j) => j.folder === tonie.folder && j.query === track.query);
 
@@ -145,8 +156,7 @@ export const tonieTally = (tonie: SongTonie, files: string[], jobs: BridgeJob[])
     const states = counted.map((t) => trackState(tonie, t, files, jobs));
     const saved = states.filter((s) => s === "ready" || s === "mp3").length;
     const busy =
-        states.some((s) => s === "waiting" || s === "downloading" || s === "converting") ||
-        jobs.some((j) => j.folder === tonie.folder && isActive(j));
+        states.some(isBusyState) || jobs.some((j) => j.folder === tonie.folder && isActive(j));
     return { saved, total: counted.length, busy };
 };
 
@@ -154,7 +164,3 @@ export const extraFiles = (tonie: SongTonie, files: string[]): string[] => {
     const claimed = new Set(tonie.tracks.map((t) => fileForTrack(t, files)).filter(Boolean));
     return files.filter((f) => !claimed.has(f));
 };
-
-export const isBusyState = (s: TrackState) =>
-    s === "waiting" || s === "downloading" || s === "converting";
-export const isMissingState = (s: TrackState) => s === "get" || s === "notFound";
