@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import { ReactNode, useId, useState } from "react";
 import { Button, Space, Switch, Tag, theme, Typography } from "antd";
 import { CheckOutlined, LoadingOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
@@ -24,7 +24,7 @@ type Props = {
     tonie: SongTonie;
     files: string[];
     jobs: BridgeJob[];
-    onQueue: (items: DownloadItem[]) => void;
+    onQueue: (items: DownloadItem[]) => Promise<void>;
 };
 
 // Plural key (showStories_one and showStories_other). Held in a constant because check:translations has no plural support.
@@ -76,6 +76,16 @@ const RowList = ({ children }: { children: ReactNode }) => {
 export const TonieSongs = ({ tonie, files, jobs, onQueue }: Props) => {
     const { t } = useTranslation();
     const [showStories, setShowStories] = useState(false);
+    const [sending, setSending] = useState(false);
+    const storiesId = useId();
+    const send = async (items: DownloadItem[]) => {
+        setSending(true);
+        try {
+            await onQueue(items);
+        } finally {
+            setSending(false);
+        }
+    };
 
     const rows = visibleTracks(tonie, showStories).map((v) => ({
         ...v,
@@ -112,7 +122,9 @@ export const TonieSongs = ({ tonie, files, jobs, onQueue }: Props) => {
             <Button
                 size="small"
                 danger={state === "notFound"}
-                onClick={() => onQueue([item(tonie, track)])}
+                disabled={sending}
+                aria-label={`${label}: ${track.name}`}
+                onClick={() => send([item(tonie, track)])}
             >
                 {label}
             </Button>
@@ -154,7 +166,8 @@ export const TonieSongs = ({ tonie, files, jobs, onQueue }: Props) => {
                     <Button
                         type="primary"
                         disabled={!missing.length}
-                        onClick={() => onQueue(missing.map((r) => item(tonie, r.track)))}
+                        loading={sending}
+                        onClick={() => send(missing.map((r) => item(tonie, r.track)))}
                     >
                         {mainLabel}
                     </Button>
@@ -164,9 +177,9 @@ export const TonieSongs = ({ tonie, files, jobs, onQueue }: Props) => {
                                 size="small"
                                 checked={showStories}
                                 onChange={setShowStories}
-                                id="songdl-stories"
+                                id={storiesId}
                             />
-                            <label htmlFor="songdl-stories">
+                            <label htmlFor={storiesId}>
                                 {t(SHOW_STORIES_KEY, { count: stories })}
                             </label>
                         </Space>
@@ -220,7 +233,7 @@ export const TonieSongs = ({ tonie, files, jobs, onQueue }: Props) => {
                 )}
                 <AddMoreSongs
                     name={tonie.episode}
-                    onAdd={(query) => onQueue([{ query, label: query, folder: tonie.folder }])}
+                    onAdd={(query) => send([{ query, label: query, folder: tonie.folder }])}
                 />
             </div>
         </div>

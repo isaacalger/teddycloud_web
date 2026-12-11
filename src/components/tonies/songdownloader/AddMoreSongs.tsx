@@ -31,6 +31,7 @@ export const AddMoreSongs = ({ name, onAdd }: Props) => {
             </Typography.Paragraph>
             <Space.Compact style={{ width: "100%" }}>
                 <Input
+                    maxLength={500}
                     value={value}
                     onChange={(e) => setValue(e.target.value)}
                     onPressEnter={submit}
