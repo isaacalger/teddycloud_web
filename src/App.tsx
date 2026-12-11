@@ -52,6 +52,7 @@ import { ContentPage } from "./pages/tonies/ContentPage";
 import { EncoderPage } from "./pages/tonies/EncoderPage";
 import { LibraryPage } from "./pages/tonies/LibraryPage";
 import { SystemSoundsPage } from "./pages/tonies/SystemSoundsPage";
+import { SongDownloaderPage } from "./pages/tonies/SongDownloaderPage";
 import { TeddyAudioPlayerPage } from "./pages/tonies/TeddyAudioPlayerPage";
 import { TeddyAudioPlaylistsPage } from "./pages/tonies/TeddyAudioPlaylistsPage";
 import { TeddyStudioPage } from "./pages/tonies/TeddyStudioPage";
@@ -262,6 +263,10 @@ function AuthenticatedApp({
                                 <Route
                                     path="/tonies/system-sounds"
                                     element={<SystemSoundsPage />}
+                                />
+                                <Route
+                                    path="/tonies/songdownloader"
+                                    element={<SongDownloaderPage />}
                                 />
                                 <Route path="/tonies/content" element={<ContentPage />} />
                                 <Route path="/tonies/library" element={<LibraryPage />} />

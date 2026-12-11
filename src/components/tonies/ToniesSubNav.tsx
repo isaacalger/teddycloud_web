@@ -13,6 +13,7 @@ import {
     FormatPainterOutlined,
     PlayCircleOutlined,
     ExportOutlined,
+    DownloadOutlined,
 } from "@ant-design/icons";
 import i18n from "../../i18n";
 
@@ -217,6 +218,22 @@ export const ToniesSubNav = () => {
             ),
             icon: React.createElement(SettingOutlined),
             title: t("tonies.system-sounds.navigationTitle"),
+        },
+        {
+            key: "song-downloader",
+            label: (
+                <Link
+                    to="/tonies/songdownloader"
+                    onClick={() => {
+                        setNavOpen(false);
+                        setSubNavOpen(false);
+                    }}
+                >
+                    {t("tonies.songDownloader.navigationTitle")}
+                </Link>
+            ),
+            icon: React.createElement(DownloadOutlined),
+            title: t("tonies.songDownloader.navigationTitle"),
         },
 
         ...pluginItems,
