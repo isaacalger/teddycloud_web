@@ -9,18 +9,35 @@ export const bridgeUrl = (): string => {
     return `${window.location.protocol}//${window.location.hostname}:18767`;
 };
 
-const json = async <T>(response: Response): Promise<T> => {
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return (await response.json()) as T;
+const REQUEST_TIMEOUT_MS = 8000;
+
+const request = async <T>(path: string, init?: RequestInit): Promise<T> => {
+    let response: Response;
+    try {
+        response = await fetch(`${bridgeUrl()}${path}`, {
+            ...init,
+            signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        });
+    } catch (e) {
+        throw new Error(`Can't reach the spotDL helper at ${bridgeUrl()}`, { cause: e });
+    }
+    const text = await response.text();
+    if (!response.ok) {
+        const detail = text.trim().slice(0, 200);
+        throw new Error(`HTTP ${response.status}` + (detail ? `: ${detail}` : ""));
+    }
+    try {
+        return JSON.parse(text) as T;
+    } catch {
+        throw new Error("The spotDL helper sent an unreadable answer");
+    }
 };
 
-export const fetchJobs = async (): Promise<BridgeJob[]> => json(await fetch(`${bridgeUrl()}/jobs`));
+export const fetchJobs = async (): Promise<BridgeJob[]> => request("/jobs");
 
 export const queueDownloads = async (items: DownloadItem[]): Promise<BridgeJob[]> =>
-    json(
-        await fetch(`${bridgeUrl()}/download`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ items }),
-        }),
-    );
+    request("/download", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items }),
+    });
