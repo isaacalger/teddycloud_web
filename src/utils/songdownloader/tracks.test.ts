@@ -191,21 +191,21 @@ describe("normalize", () => {
 });
 
 describe("fileForTrack", () => {
-    const t = (name: string) => ({ name, song: true, query: name });
+    const track = (name: string) => ({ name, song: true, query: name });
     it("matches nothing for an emoji-only track name", () => {
-        expect(fileForTrack(t("🎵"), ["Apple Song.taf"])).toBeUndefined();
+        expect(fileForTrack(track("🎵"), ["Apple Song.taf"])).toBeUndefined();
     });
     it("matches whole words only", () => {
-        expect(fileForTrack(t("A"), ["Apple Song.taf"])).toBeUndefined();
+        expect(fileForTrack(track("A"), ["Apple Song.taf"])).toBeUndefined();
     });
     it("gives each of two overlapping tracks its own file", () => {
         const files = ["Let It Go.taf", "Let It.taf"];
-        expect(fileForTrack(t("Let It"), files)).toBe("Let It.taf");
-        expect(fileForTrack(t("Let It Go"), files)).toBe("Let It Go.taf");
+        expect(fileForTrack(track("Let It"), files)).toBe("Let It.taf");
+        expect(fileForTrack(track("Let It Go"), files)).toBe("Let It Go.taf");
     });
     it("still matches longer spotDL names", () => {
         expect(
-            fileForTrack(t("Let It Go"), ["Let It Go - From 'Frozen'Soundtrack Version.taf"]),
+            fileForTrack(track("Let It Go"), ["Let It Go - From 'Frozen'Soundtrack Version.taf"]),
         ).toBe("Let It Go - From 'Frozen'Soundtrack Version.taf");
     });
 });
