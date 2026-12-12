@@ -2718,7 +2718,8 @@
                 "search": "Search",
                 "added": "Added",
                 "noResults": "No songs found for “{{query}}”.",
-                "searchError": "Search didn't work: {{error}}"
+                "searchError": "Search didn't work: {{error}}",
+                "spotify": "Find \"{{query}}\" on Spotify, then paste an album or song link here"
             }
         }
     },

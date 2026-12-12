@@ -23,3 +23,7 @@ export const classifyAddInput = (input: string): AddInput => {
     if (/^https?:\/\//i.test(text)) return { kind: "link", url: text };
     return { kind: "search", term: text };
 };
+
+/** Spotify's own search page for a term; its album and song links can be pasted back into the box. */
+export const spotifySearchUrl = (term: string): string =>
+    `https://open.spotify.com/search/${encodeURIComponent(term.trim())}`;

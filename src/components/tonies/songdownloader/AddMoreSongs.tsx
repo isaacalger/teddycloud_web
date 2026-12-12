@@ -1,10 +1,10 @@
 import { ReactNode, useState } from "react";
 import { Alert, Button, Empty, Input, Space, theme, Typography } from "antd";
-import { CheckOutlined } from "@ant-design/icons";
+import { CheckOutlined, ExportOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 
 import { DownloadItem, searchSongs, SongResult } from "../../../api/spotdlBridge";
-import { classifyAddInput } from "../../../utils/songdownloader/addInput";
+import { classifyAddInput, spotifySearchUrl } from "../../../utils/songdownloader/addInput";
 
 type Props = { name: string; folder: string; onAdd: (item: DownloadItem) => void };
 
@@ -132,6 +132,16 @@ export const AddMoreSongs = ({ name, folder, onAdd }: Props) => {
                     {buttonLabel}
                 </Button>
             </Space.Compact>
+            {input.kind === "search" && (
+                <Typography.Link
+                    href={spotifySearchUrl(input.term)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ display: "inline-block", marginTop: token.marginXS }}
+                >
+                    {t("tonies.songDownloader.addMore.spotify", { query: input.term })} <ExportOutlined />
+                </Typography.Link>
+            )}
             {error !== null && (
                 <Alert
                     type="warning"

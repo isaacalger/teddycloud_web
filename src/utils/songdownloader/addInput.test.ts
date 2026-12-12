@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { classifyAddInput } from "./addInput";
+import { classifyAddInput, spotifySearchUrl } from "./addInput";
 
 describe("classifyAddInput", () => {
     it("treats blank input as empty", () => {
@@ -41,5 +41,17 @@ describe("classifyAddInput", () => {
             kind: "search",
             term: "100%",
         });
+    });
+});
+
+describe("spotifySearchUrl", () => {
+    it("builds an open.spotify.com search link for the term", () => {
+        expect(spotifySearchUrl("What Else Can I Do?")).toBe(
+            "https://open.spotify.com/search/What%20Else%20Can%20I%20Do%3F",
+        );
+    });
+
+    it("round-trips through classifyAddInput", () => {
+        expect(classifyAddInput(spotifySearchUrl("Encanto"))).toEqual({ kind: "search", term: "Encanto" });
     });
 });
