@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { MenuProps } from "antd";
 import {
     UserOutlined,
-    SettingOutlined,
     BookOutlined,
     SoundOutlined,
     CloudUploadOutlined,
@@ -20,7 +19,10 @@ import i18n from "../../i18n";
 import { useTeddyCloud } from "../../provider/TeddyCloudProvider";
 import { StyledSubMenu } from "../common/StyledComponents";
 import { TeddyCloudSection } from "../../types/pluginsMetaTypes";
+import { useArrangedNav } from "../../hooks/useArrangedNav";
 import { useCustomModelsEditorLauncher } from "./hooks/useCustomModelsEditorFeature";
+
+const SIMPLE_KEYS = new Set(["tonies", "library", "song-downloader"]);
 
 export const ToniesSubNav = () => {
     const { t } = useTranslation();
@@ -96,6 +98,22 @@ export const ToniesSubNav = () => {
             ),
             icon: React.createElement(BookOutlined),
             title: t("tonies.library.navigationTitle"),
+        },
+        {
+            key: "song-downloader",
+            label: (
+                <Link
+                    to="/tonies/songdownloader"
+                    onClick={() => {
+                        setNavOpen(false);
+                        setSubNavOpen(false);
+                    }}
+                >
+                    {t("tonies.songDownloader.navigationTitle")}
+                </Link>
+            ),
+            icon: React.createElement(DownloadOutlined),
+            title: t("tonies.songDownloader.navigationTitle"),
         },
         {
             key: "tonies-audio-player",
@@ -203,48 +221,18 @@ export const ToniesSubNav = () => {
             icon: React.createElement(SoundOutlined),
             title: t("tonies.content.navigationTitle"),
         },
-        {
-            key: "system-sounds",
-            label: (
-                <Link
-                    to="/tonies/system-sounds"
-                    onClick={() => {
-                        setNavOpen(false);
-                        setSubNavOpen(false);
-                    }}
-                >
-                    {t("tonies.system-sounds.navigationTitle")}
-                </Link>
-            ),
-            icon: React.createElement(SettingOutlined),
-            title: t("tonies.system-sounds.navigationTitle"),
-        },
-        {
-            key: "song-downloader",
-            label: (
-                <Link
-                    to="/tonies/songdownloader"
-                    onClick={() => {
-                        setNavOpen(false);
-                        setSubNavOpen(false);
-                    }}
-                >
-                    {t("tonies.songDownloader.navigationTitle")}
-                </Link>
-            ),
-            icon: React.createElement(DownloadOutlined),
-            title: t("tonies.songDownloader.navigationTitle"),
-        },
 
         ...pluginItems,
     ];
+
+    const items = useArrangedNav(subnav, SIMPLE_KEYS);
 
     return (
         <StyledSubMenu
             mode="inline"
             selectedKeys={[selectedKey]}
             defaultOpenKeys={["sub"]}
-            items={subnav}
+            items={items}
         />
     );
 };

@@ -7,7 +7,7 @@ import BreadcrumbWrapper, {
     StyledLayout,
     StyledSider,
 } from "../../components/common/StyledComponents";
-import { SettingsSubNav } from "../../components/settings/SettingsSubNav";
+import { TonieboxesSubNav } from "../../components/tonieboxes/TonieboxesSubNav";
 import { RtnlConsole } from "../../components/settings/rtnl/RtnlConsole";
 
 export const RtnlPage: React.FC = () => {
@@ -16,14 +16,14 @@ export const RtnlPage: React.FC = () => {
     return (
         <>
             <StyledSider>
-                <SettingsSubNav />
+                <TonieboxesSubNav />
             </StyledSider>
             <StyledLayout>
                 <BreadcrumbWrapper
                     items={[
                         { title: <Link to="/">{t("home.navigationTitle")}</Link> },
-                        { title: <Link to="/settings">{t("settings.navigationTitle")}</Link> },
-                        { title: t("settings.rtnl.navigationTitle") },
+                        { title: <Link to="/tonieboxes">{t("tonieboxes.navigationTitle")}</Link> },
+                        { title: t("tonieboxes.debugLog.navigationTitle") },
                     ]}
                 />
                 <StyledContent>

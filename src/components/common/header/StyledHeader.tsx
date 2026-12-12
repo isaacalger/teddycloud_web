@@ -9,6 +9,7 @@ import { LogoutOutlined, MenuOutlined, PlusOutlined } from "@ant-design/icons";
 import logoImg from "../../../assets/logo.png";
 
 import { ServerStatus } from "./ServerStatus";
+import { AdvancedModeSwitch } from "./AdvancedModeSwitch";
 import { StyledLanguageSwitcher } from "./StyledLanguageSwitcher";
 import { HiddenDesktop, HiddenMobile } from "../StyledComponents";
 import NotificationButton from "../buttons/NotificationButton";
@@ -212,11 +213,12 @@ export const StyledHeader = ({
                     mode="horizontal"
                     items={mainNav}
                     selectedKeys={[selectedKey]}
-                    style={{ width: "calc(100vw - 510px)" }}
+                    style={{ width: "calc(100vw - 660px)" }}
                 />
             </HiddenMobile>
 
             <StyledRightPart>
+                <AdvancedModeSwitch />
                 <ServerStatus />
                 {themeSwitch}
                 <StyledLanguageSwitcher />

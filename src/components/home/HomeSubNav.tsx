@@ -13,7 +13,10 @@ import {
 import { useTeddyCloud } from "../../provider/TeddyCloudProvider";
 import { StyledSubMenu } from "../common/StyledComponents";
 import { gitHubSponsoringUrl } from "../../constants/urls";
+import { useArrangedNav } from "../../hooks/useArrangedNav";
 import { TeddyCloudSection } from "../../types/pluginsMetaTypes";
+
+const SIMPLE_KEYS = new Set(["home"]);
 
 export const HomeSubNav = () => {
     const { t, i18n } = useTranslation();
@@ -137,7 +140,9 @@ export const HomeSubNav = () => {
         },
     ];
 
+    const items = useArrangedNav(subnav, SIMPLE_KEYS);
+
     return (
-        <StyledSubMenu mode="inline" selectedKeys={[]} defaultOpenKeys={["sub"]} items={subnav} />
+        <StyledSubMenu mode="inline" selectedKeys={[]} defaultOpenKeys={["sub"]} items={items} />
     );
 };

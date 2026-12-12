@@ -6,7 +6,7 @@ import BreadcrumbWrapper, {
     StyledLayout,
     StyledSider,
 } from "../../components/common/StyledComponents";
-import { CommunitySubNav } from "../../components/community/CommunitySubNav";
+import { SettingsSubNav } from "../../components/settings/SettingsSubNav";
 import { PluginList } from "../../components/community/pluginlist/PluginList";
 
 export const PluginListPage = () => {
@@ -15,13 +15,13 @@ export const PluginListPage = () => {
     return (
         <>
             <StyledSider>
-                <CommunitySubNav />
+                <SettingsSubNav />
             </StyledSider>
             <StyledLayout>
                 <BreadcrumbWrapper
                     items={[
                         { title: <Link to="/">{t("home.navigationTitle")}</Link> },
-                        { title: <Link to="/community">{t("community.navigationTitle")}</Link> },
+                        { title: <Link to="/settings">{t("settings.navigationTitle")}</Link> },
                         { title: t("community.plugins.navigationTitle") },
                     ]}
                 />
