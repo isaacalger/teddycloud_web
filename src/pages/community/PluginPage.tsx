@@ -40,14 +40,18 @@ export const PluginPage: React.FC<PluginPageProps> = ({ standalone = false }) =>
         } else if (section === "tonieboxes") {
             items.push({ title: <Link to="/tonieboxes">{t("tonieboxes.navigationTitle")}</Link> });
         } else if (section === "community") {
-            items.push({ title: <Link to="/community">{t("community.navigationTitle")}</Link> });
             if (section2 === "tcplugins") {
+                items.push({ title: <Link to="/settings">{t("settings.navigationTitle")}</Link> });
                 items.push({
                     title: (
                         <Link to="/community/tcplugins">
                             {t("community.plugins.navigationTitle")}
                         </Link>
                     ),
+                });
+            } else {
+                items.push({
+                    title: <Link to="/community">{t("community.navigationTitle")}</Link>,
                 });
             }
         }
@@ -60,12 +64,14 @@ export const PluginPage: React.FC<PluginPageProps> = ({ standalone = false }) =>
     }, [pluginId, section, section2, t]);
 
     const subNav = useMemo(() => {
+        if (section === TeddyCloudSection.Community && section2 === "tcplugins")
+            return <SettingsSubNav />;
         if (section === TeddyCloudSection.Tonies) return <ToniesSubNav />;
         if (section === TeddyCloudSection.Home) return <HomeSubNav />;
         if (section === TeddyCloudSection.Settings) return <SettingsSubNav />;
         if (section === TeddyCloudSection.Tonieboxes) return <TonieboxesSubNav />;
         return <CommunitySubNav />;
-    }, [section]);
+    }, [section, section2]);
 
     if (!pluginId) {
         return null;

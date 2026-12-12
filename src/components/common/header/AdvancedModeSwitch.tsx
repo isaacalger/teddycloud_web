@@ -1,5 +1,6 @@
 import { Switch, Tooltip } from "antd";
 import { useTranslation } from "react-i18next";
+import { HiddenMobile } from "../StyledComponents";
 import { useAdvancedMode } from "../../../utils/navigation/advancedMode";
 
 export const AdvancedModeSwitch = () => {
@@ -11,7 +12,7 @@ export const AdvancedModeSwitch = () => {
                 style={{ display: "flex", alignItems: "center", gap: 8, color: "white", cursor: "pointer", whiteSpace: "nowrap" }}
             >
                 <Switch size="small" checked={advanced} onChange={setAdvanced} />
-                <span>{t("navigation.advancedMode")}</span>
+                <HiddenMobile>{t("navigation.advancedMode")}</HiddenMobile>
             </label>
         </Tooltip>
     );

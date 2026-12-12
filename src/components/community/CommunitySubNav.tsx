@@ -42,32 +42,10 @@ export const CommunitySubNav = () => {
         if (pathname.includes("/contribution")) {
             newKeys.push("contribution");
         }
-        if (pathname.includes("/tcplugins")) {
-            newKeys.push("tcplugins");
-        }
         setOpenKeys((prevKeys) => Array.from(new Set([...prevKeys, ...newKeys])));
     };
 
     const { plugins } = useTeddyCloud();
-
-    const pluginItems = plugins
-        .filter((p) => !p.hideInNav)
-        .map((plugin) => ({
-            key: `tcplugins-${plugin.pluginId}`,
-            label: (
-                <Link
-                    to={`/community/tcplugins/${plugin.pluginId}`}
-                    onClick={() => {
-                        setNavOpen(false);
-                        setSubNavOpen(false);
-                    }}
-                >
-                    {plugin.pluginName}
-                </Link>
-            ),
-            icon: React.createElement(plugin.icon),
-            title: plugin.pluginName,
-        }));
 
     const filteredPluginItems = plugins
         .filter((p) => p.teddyCloudSection === TeddyCloudSection.Community && !p.hideInNav)
