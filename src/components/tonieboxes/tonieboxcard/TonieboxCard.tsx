@@ -30,6 +30,7 @@ import { SettingsModal } from "./modals/SettingsModal";
 import { DeleteModal } from "./modals/DeleteModal";
 import { useTriggerWriteConfig } from "./hooks/useTriggerWriteConfig";
 import { canHover } from "../../../utils/browser/browserUtils";
+import { useAdvancedMode } from "../../../utils/navigation/advancedMode";
 import { withBase } from "../../../utils/basePath";
 
 const api = new TeddyCloudApi(defaultAPIConfig());
@@ -47,6 +48,7 @@ export const TonieboxCard: React.FC<{
     const { token } = useToken();
     const { addNotification, addLoadingNotification, closeLoadingNotification } = useTeddyCloud();
     const triggerWriteConfig = useTriggerWriteConfig();
+    const [advanced] = useAdvancedMode();
 
     const currentLanguage = i18n.language;
 
@@ -638,18 +640,25 @@ export const TonieboxCard: React.FC<{
                                   )}
                               </>,
                               <EditOutlined key="edit" onClick={() => showModelModal()} />,
-                              <Tooltip
-                                  key="certificate"
-                                  open={!canHover || !certStatus ? false : undefined}
-                                  title={t(
-                                      `tonieboxes.boxCertificate.statusText.${certStatus || "none"}`,
-                                  )}
-                              >
-                                  <SafetyCertificateOutlined
-                                      style={{ marginRight: 8, color: certStatusColor() }}
-                                      onClick={handleUploadCertificatesClick}
-                                  />
-                              </Tooltip>,
+                              ...(advanced
+                                  ? [
+                                        <Tooltip
+                                            key="certificate"
+                                            open={!canHover || !certStatus ? false : undefined}
+                                            title={t(
+                                                `tonieboxes.boxCertificate.statusText.${certStatus || "none"}`,
+                                            )}
+                                        >
+                                            <SafetyCertificateOutlined
+                                                style={{
+                                                    marginRight: 8,
+                                                    color: certStatusColor(),
+                                                }}
+                                                onClick={handleUploadCertificatesClick}
+                                            />
+                                        </Tooltip>,
+                                    ]
+                                  : []),
                               <SettingOutlined
                                   key="settings"
                                   style={{ marginRight: 8 }}
@@ -709,7 +718,7 @@ export const TonieboxCard: React.FC<{
                                 ? tonieboxVersion
                                 : "MAC") + " "}
                         </span>,
-                        cfwInstalled ? (
+                        cfwInstalled && advanced ? (
                             <Tooltip
                                 open={!canHover ? false : undefined}
                                 key="box-mac-cfw-link"
