@@ -101,7 +101,7 @@
         "forum": {
             "navigationTitle": "Forum"
         },
-        "navigationTitle": "Community",
+        "navigationTitle": "Help",
         "plugins": {
             "addButton": "Add",
             "addButtonTooltip": "Click here to add new Plugins or update existing plugins",
@@ -1024,6 +1024,11 @@
         "zh-mo": "Chinese (Macau)",
         "zh-tw": "Chinese (Taiwan)"
     },
+    "navigation": {
+        "advancedGroup": "Advanced",
+        "advancedMode": "Advanced mode",
+        "advancedModeHelp": "Show every page, including setup and troubleshooting tools"
+    },
     "radioStreamSearch": {
         "failedToFetchSearchResults": "Failed to fetch radio stations search results",
         "failedToFetchSearchResultsDetails": "Failed to fetch radio stations search results: ",
@@ -1671,6 +1676,9 @@
             "normalMode": "Normal startup mode",
             "normalModeText": "LED blinking green, startup sound is played, Serial output:",
             "warningText": "If the serial monitor is open it will block esptool.py from accessing the esp. If you get a “BROWNOUT_RST” check your power supply / battery. “SPI_FAST_FLASH_BOOT” indicates a boot without the J100 jumper."
+        },
+        "debugLog": {
+            "navigationTitle": "Debug log"
         },
         "delete": "Delete",
         "downloadC2DerFile": "Download CA Replacement Certificate (as c2.der)",
@@ -2323,7 +2331,7 @@
             "title": "This Tonie was played last!"
         },
         "library": {
-            "navigationTitle": "Library",
+            "navigationTitle": "Audio library",
             "title": "Library"
         },
         "libraryAudio": {
@@ -2434,7 +2442,7 @@
         "tafHeaderOf": "TAF-Header of ",
         "tafHeaderToniesJsonHint": "You must not edit the data here when submitting it to the tonies-json. This includes the track count, even if it is different from the track count in the track-desc field!",
         "tap": {
-            "navigationTitle": "TeddyAudio Playlists",
+            "navigationTitle": "Stream playlists",
             "title": "TeddyAudio Playlists"
         },
         "tapEditor": {
