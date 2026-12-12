@@ -13,7 +13,6 @@ import {
     GlobalOutlined,
     MinusOutlined,
     PlusOutlined,
-    AppstoreOutlined,
     QuestionOutlined,
     CrownOutlined,
     ExportOutlined,
@@ -23,7 +22,10 @@ import { useTeddyCloud } from "../../provider/TeddyCloudProvider";
 import { forumUrl } from "../../constants/urls";
 
 import { StyledSubMenu } from "../common/StyledComponents";
+import { useArrangedNav } from "../../hooks/useArrangedNav";
 import { TeddyCloudSection } from "../../types/pluginsMetaTypes";
+
+const SIMPLE_KEYS = new Set(["community", "request", "faq", "Forum"]);
 
 export const CommunitySubNav = () => {
     const { t, i18n } = useTranslation();
@@ -137,29 +139,6 @@ export const CommunitySubNav = () => {
             ),
             icon: React.createElement(LikeOutlined),
             title: t("community.navigationTitle"),
-        },
-        {
-            key: "tcplugins",
-            label: (
-                <Link
-                    to="/community/tcplugins"
-                    style={{
-                        color: "currentColor",
-                        display: "flex",
-                        alignItems: "center",
-                        padding: "0 50px 0 0",
-                    }}
-                    onClick={() => {
-                        setNavOpen(false);
-                        setSubNavOpen(false);
-                    }}
-                >
-                    {t("community.plugins.navigationTitle")}
-                </Link>
-            ),
-            icon: React.createElement(AppstoreOutlined),
-            title: t("community.plugins.navigationTitle"),
-            children: pluginItems,
         },
         {
             key: "request",
@@ -318,6 +297,8 @@ export const CommunitySubNav = () => {
         ...filteredPluginItems,
     ];
 
+    const items = useArrangedNav(subnav, SIMPLE_KEYS);
+
     return (
         <StyledSubMenu
             mode="inline"
@@ -325,7 +306,7 @@ export const CommunitySubNav = () => {
             openKeys={openKeys}
             selectedKeys={[]}
             onOpenChange={onOpenChange}
-            items={subnav}
+            items={items}
             expandIcon={({ isOpen }) => customExpandIcon({ isOpen })}
         />
     );

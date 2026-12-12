@@ -23,9 +23,12 @@ import { StyledSubMenu } from "../common/StyledComponents";
 import { restartServer } from "../../utils/system/restartTeddyCloud";
 import { useTeddyCloud } from "../../provider/TeddyCloudProvider";
 import { NotificationTypeEnum } from "../../types/teddyCloudNotificationTypes";
+import { useArrangedNav } from "../../hooks/useArrangedNav";
 import { TeddyCloudSection } from "../../types/pluginsMetaTypes";
 
 const api = new TeddyCloudApi(defaultAPIConfig());
+
+const SIMPLE_KEYS = new Set(["general", "notifications"]);
 
 export const SettingsSubNav = () => {
     const { t, i18n } = useTranslation();
@@ -299,6 +302,8 @@ export const SettingsSubNav = () => {
         ...pluginItems,
     ];
 
+    const items = useArrangedNav(subnav, SIMPLE_KEYS);
+
     return (
         <StyledSubMenu
             mode="inline"
@@ -306,7 +311,7 @@ export const SettingsSubNav = () => {
             openKeys={openKeys}
             selectedKeys={[]}
             onOpenChange={onOpenChange}
-            items={subnav}
+            items={items}
             expandIcon={({ isOpen }) => customExpandIcon({ isOpen })}
         />
     );
