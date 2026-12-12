@@ -2685,7 +2685,43 @@
         },
         "toniesExportList": "Tonies export list",
         "toniesExportListCreateDate": "Generated on",
-        "unsetTonie": "Tonie/Tag"
+        "unsetTonie": "Tonie/Tag",
+        "songDownloader": {
+            "navigationTitle": "Song Downloader",
+            "intro": "Pick a Tonie to fetch its songs into the library. Each song is converted to Tonie audio automatically.",
+            "findTonie": "Find a Tonie",
+            "noMatch": "No Tonie matches “{{query}}”.",
+            "loadError": "Couldn't read your Tonies from teddyCloud ({{error}}). Reload the page to try again.",
+            "bridgeOffline": "Downloads are offline: the spotDL helper at {{url}} isn't answering ({{error}}). Start it with docker compose up -d spotdl-bridge in local-server/.",
+            "pickTonie": "Pick a Tonie above to see its songs.",
+            "savedCount": "{{saved}} of {{total}} songs in library",
+            "getMissing": "Get {{count}} missing",
+            "downloadingCount": "Downloading {{count}}…",
+            "allSaved": "All songs saved",
+            "showStories_one": "Show {{count}} story too",
+            "showStories_other": "Show {{count}} stories too",
+            "extras": "Extras you added",
+            "state": {
+                "ready": "Ready for Tonie",
+                "mp3": "MP3 saved",
+                "waiting": "Waiting",
+                "downloading": "Downloading",
+                "converting": "Converting",
+                "notFound": "Not found · Retry",
+                "get": "Get"
+            },
+            "addMore": {
+                "label": "Add more to {{name}}",
+                "hint": "Type a song name and pick the right one, or paste a Spotify album, playlist or song link.",
+                "placeholder": "https://open.spotify.com/album/…",
+                "submit": "Add",
+                "search": "Search",
+                "added": "Added",
+                "noResults": "No songs found for “{{query}}”.",
+                "searchError": "Search didn't work: {{error}}",
+                "spotify": "Find \"{{query}}\" on Spotify, then paste an album or song link here"
+            }
+        }
     },
     "toniesJsonSearch": {
         "failedToFetchSearchResults": "Error fetching models",

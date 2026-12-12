@@ -6,6 +6,7 @@ import { TeddyCloudApi } from "../api";
 import { defaultAPIConfig } from "../config/defaultApiConfig";
 import { useAuth } from "../provider/AuthProvider";
 import { backendUrl } from "../utils/basePath";
+import { isWebVersionMismatch, WebVersionInfo } from "../utils/webVersion/webVersion";
 
 const api = new TeddyCloudApi(defaultAPIConfig());
 
@@ -25,22 +26,14 @@ export const checkWebVersionMismatch = async (t: (key: string) => string) => {
         const expectedWebGitSha = (await expectedShaResp.text()).trim();
 
         const actualResp = await fetch(backendUrl("/web/web_version.json"));
-        let actualWebGitSha = "";
-        if (actualResp.ok) {
-            const actualData = await actualResp.json();
-            actualWebGitSha = actualData.web_gitSha ? String(actualData.web_gitSha).trim() : "";
-        }
+        const actualData: WebVersionInfo | undefined = actualResp.ok ? await actualResp.json() : undefined;
+        const actualWebGitSha = String(actualData?.web_gitSha ?? "").trim();
 
         console.log("expected Web Git Sha: ", expectedWebGitSha);
         console.log("actual Web Git Sha: ", actualWebGitSha);
 
         if (import.meta.env.MODE === "production") {
-            if (
-                expectedWebGitSha &&
-                expectedWebGitSha !== "unknown" &&
-                actualWebGitSha !== "DEVELOPMENT MODE" &&
-                expectedWebGitSha !== actualWebGitSha
-            ) {
+            if (isWebVersionMismatch(expectedWebGitSha, actualData)) {
                 Modal.error({
                     title: t("home.error"),
                     content: (
