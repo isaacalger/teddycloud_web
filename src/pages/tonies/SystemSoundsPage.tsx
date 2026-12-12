@@ -9,7 +9,7 @@ import BreadcrumbWrapper, {
     StyledSider,
 } from "../../components/common/StyledComponents";
 import { ToniesList } from "../../components/tonies/tonieslist/ToniesList";
-import { ToniesSubNav } from "../../components/tonies/ToniesSubNav";
+import { TonieboxesSubNav } from "../../components/tonieboxes/TonieboxesSubNav";
 import LoadingSpinner from "../../components/common/elements/LoadingSpinner";
 
 import { TonieboxOverlaySelect } from "../../components/tonies/common/elements/TonieboxOverlaySelect";
@@ -36,13 +36,13 @@ export const SystemSoundsPage = () => {
     return (
         <>
             <StyledSider>
-                <ToniesSubNav />
+                <TonieboxesSubNav />
             </StyledSider>
             <StyledLayout>
                 <BreadcrumbWrapper
                     items={[
                         { title: <Link to="/">{t("home.navigationTitle")}</Link> },
-                        { title: <Link to="/tonies">{t("tonies.navigationTitle")}</Link> },
+                        { title: <Link to="/tonieboxes">{t("tonieboxes.navigationTitle")}</Link> },
                         { title: t("tonies.system-sounds.navigationTitle") },
                     ]}
                 />

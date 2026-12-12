@@ -6,7 +6,6 @@ import {
     SafetyCertificateOutlined,
     SettingOutlined,
     PoweroffOutlined,
-    FileSearchOutlined,
     SyncOutlined,
     BellOutlined,
     CodeSandboxOutlined,
@@ -258,22 +257,6 @@ export const SettingsSubNav = () => {
             ),
             icon: React.createElement(AppstoreOutlined),
             title: t("community.plugins.navigationTitle"),
-        },
-        {
-            key: "rtnl",
-            label: (
-                <Link
-                    to="/settings/rtnl"
-                    onClick={() => {
-                        setNavOpen(false);
-                        setSubNavOpen(false);
-                    }}
-                >
-                    {t("settings.rtnl.navigationTitle")}
-                </Link>
-            ),
-            icon: React.createElement(FileSearchOutlined),
-            title: t("settings.rtnl.navigationTitle"),
         },
         {
             key: "notifications",

@@ -11,11 +11,16 @@ import {
     PlusOutlined,
     PlusSquareOutlined,
     SearchOutlined,
+    SoundOutlined,
+    FileTextOutlined,
 } from "@ant-design/icons";
 import { useTeddyCloud } from "../../provider/TeddyCloudProvider";
 import { StyledSubMenu } from "../common/StyledComponents";
 import { TonieboxIcon } from "../common/icons/TonieboxIcon";
+import { useArrangedNav } from "../../hooks/useArrangedNav";
 import { TeddyCloudSection } from "../../types/pluginsMetaTypes";
+
+const SIMPLE_KEYS = new Set(["tonieboxes", "boxsetup"]);
 
 export const TonieboxesSubNav = () => {
     const { t, i18n } = useTranslation();
@@ -281,8 +286,42 @@ export const TonieboxesSubNav = () => {
                 },
             ],
         },
+        {
+            key: "system-sounds",
+            label: (
+                <Link
+                    to="/tonieboxes/system-sounds"
+                    onClick={() => {
+                        setNavOpen(false);
+                        setSubNavOpen(false);
+                    }}
+                >
+                    {t("tonies.system-sounds.navigationTitle")}
+                </Link>
+            ),
+            icon: React.createElement(SoundOutlined),
+            title: t("tonies.system-sounds.navigationTitle"),
+        },
+        {
+            key: "debuglog",
+            label: (
+                <Link
+                    to="/tonieboxes/debuglog"
+                    onClick={() => {
+                        setNavOpen(false);
+                        setSubNavOpen(false);
+                    }}
+                >
+                    {t("tonieboxes.debugLog.navigationTitle")}
+                </Link>
+            ),
+            icon: React.createElement(FileTextOutlined),
+            title: t("tonieboxes.debugLog.navigationTitle"),
+        },
         ...pluginItems,
     ];
+
+    const items = useArrangedNav(subnav, SIMPLE_KEYS);
 
     return (
         <StyledSubMenu
@@ -291,7 +330,7 @@ export const TonieboxesSubNav = () => {
             openKeys={openKeys}
             selectedKeys={[]}
             onOpenChange={onOpenChange}
-            items={subnav}
+            items={items}
             expandIcon={({ isOpen }) => customExpandIcon({ isOpen })}
         />
     );

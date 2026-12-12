@@ -261,8 +261,12 @@ function AuthenticatedApp({
                                     element={<TeddyAudioPlayerPage standalone />}
                                 />
                                 <Route
-                                    path="/tonies/system-sounds"
+                                    path="/tonieboxes/system-sounds"
                                     element={<SystemSoundsPage />}
+                                />
+                                <Route
+                                    path="/tonies/system-sounds"
+                                    element={<Navigate to="/tonieboxes/system-sounds" replace />}
                                 />
                                 <Route
                                     path="/tonies/songdownloader"
@@ -331,7 +335,11 @@ function AuthenticatedApp({
                                     path="/settings/certificates"
                                     element={<CertificatesPage />}
                                 />
-                                <Route path="/settings/rtnl" element={<RtnlPage />} />
+                                <Route path="/tonieboxes/debuglog" element={<RtnlPage />} />
+                                <Route
+                                    path="/settings/rtnl"
+                                    element={<Navigate to="/tonieboxes/debuglog" replace />}
+                                />
                                 <Route
                                     path="/settings/notifications"
                                     element={<NotificationsListPage />}
